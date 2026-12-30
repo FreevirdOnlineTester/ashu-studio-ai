@@ -12,6 +12,22 @@ Built for **Ashu Plays (`@AshuPlays-hp`)** · Clean Light-Mode UI powered by Goo
 
 ---
 
+## 📸 Screenshots
+
+### 🎬 Studio Workspace (Auto-All Shorts + Safe Zone + Viral Upload Pack)
+![Ashu Studio AI — Studio Tab](docs/screenshots/studio_ui.png)
+
+### 🎨 Sample Output — Consistent `4:3` Bright Canvas Blur & Viral Typography
+![Sample Output Styles](docs/screenshots/output_styles.jpg)
+
+### ✨ Styles & Guide Tab
+![Styles and Guide Tab](docs/screenshots/styles_guide.png)
+
+### 🧠 Project & Tech Tab (Single Unified Live Stack & Licenses Table)
+![Project and Tech Tab](docs/screenshots/project_tech.png)
+
+---
+
 ## ✨ Key Features
 
 - **Zero-Count Auto Generation:** Upload one or multiple episodes/clips (or paste a **YouTube URL** up to `15 min`) and click **`Auto-Generate All Viral Shorts`** — automatically finds and edits every strong, non-overlapping scene (up to `12` per batch) and streams them live into the UI.

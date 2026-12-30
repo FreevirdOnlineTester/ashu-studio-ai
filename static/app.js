@@ -110,7 +110,7 @@ function renderStackTab(aiData) {
   const fontNames = fontsList.map((f) => f.replace(".ttf", "")).join(", ") || "Anton, BebasNeue, Poppins";
 
   const groups = [
-    ["AI Vision & Audio Models (7 Active ONNX)", [
+    [`AI Vision & Audio Models (${models.length} Active ONNX)`, [
       ["anime_head_latest_s.onnx", "YOLOv11s", "deepghs (HF) · 2024–25", "AGPL-3.0 / HF*", "Side-profile & screaming anime heads lock karta hai", isModelOn("anime_head_latest_s.onnx")],
       ["anime_person_v1.3_s.onnx", "v1.3s", "deepghs (HF) · 2023–24", "Check HF*", "Wide & group fight shots mein full anime body framing anchor", isModelOn("anime_person_v1.3_s.onnx")],
       ["anime_face_v1.4_n.onnx", "v1.4n", "deepghs (HF) · 2023–24", "Check HF*", "Fast anime close-up face & eye fallback tracker", isModelOn("anime_face_v1.4_n.onnx")],
@@ -132,7 +132,7 @@ function renderStackTab(aiData) {
       ["Uvicorn", aiData.tech_versions?.uvicorn || "0.56.0", "Tom Christie / Encode · 2018", "BSD-3-Clause", "Local server (127.0.0.1:8000)", true],
       ["Pydantic / HTTPX", `${aiData.tech_versions?.pydantic || "—"} / ${aiData.tech_versions?.httpx || "—"}`, "S. Colvin / T. Christie", "MIT / BSD-3", "Validation & local Ollama HTTP calls", true],
       ["FFmpeg", "9.0.2-full", "FFmpeg Team · 2000", "GPL / LGPL", "Hardware h264_qsv encode, sidechain duck, mux & EQ", true],
-      ["ONNX Runtime", aiData.tech_versions?.["onnxruntime"] || "—", "Microsoft · 2018", "MIT", "CPU runtime for all 7 ONNX models", isPyOn("onnxruntime")],
+      ["ONNX Runtime", aiData.tech_versions?.["onnxruntime"] || "—", "Microsoft · 2018", "MIT", `CPU runtime for all ${models.length} ONNX models`, isPyOn("onnxruntime")],
       ["OpenCV (cv2)", aiData.tech_versions?.opencv || "—", "Intel / OpenCV.org · 2000", "Apache-2.0", "Frame decode, 4:3 blur-BG, optical flow & LUTs", isPyOn("cv2")],
       ["NumPy / SciPy", `${aiData.tech_versions?.numpy || "—"} / ${aiData.tech_versions?.scipy || "—"}`, "Oliphant / SciPy Devs · 2001+", "BSD-3-Clause", "Matrix video ops & audio DSP filters", true],
       ["Pillow (PIL)", aiData.tech_versions?.pillow || "—", "Alex Clark & Team · 2010", "MIT-CMU", "Viral top hook title & kinetic caption drawing", true],
