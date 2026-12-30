@@ -62,6 +62,7 @@ from engine.social_publisher import (
     get_social_status,
     publish_instagram_reel,
     save_instagram_config,
+    save_youtube_client_secret,
     upload_youtube_short,
 )
 
@@ -569,6 +570,31 @@ class IgConfigReq(BaseModel):
 @app.post("/api/social/instagram/config")
 def api_social_ig_config(req: IgConfigReq) -> dict[str, Any]:
     return save_instagram_config(req.ig_user_id, req.ig_access_token, req.ig_public_base_url)
+
+
+@app.post("/api/renders/open-folder")
+def api_open_renders_folder() -> dict[str, Any]:
+    """Open local renders folder in the OS file explorer for fast drag-and-drop upload."""
+    RENDERS_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        if os.name == "nt":
+            os.startfile(str(RENDERS_DIR))  # type: ignore[attr-defined]
+        else:
+            subprocess.Popen(["xdg-open", str(RENDERS_DIR)])
+        return {"ok": True, "path": str(RENDERS_DIR)}
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Could not open folder: {exc}")
+
+
+@app.post("/api/social/youtube/secret")
+async def api_social_yt_secret(file: UploadFile = File(...)) -> dict[str, Any]:
+    raw = await file.read()
+    if len(raw) > 200_000:
+        raise HTTPException(status_code=400, detail="File too large for OAuth JSON.")
+    try:
+        return save_youtube_client_secret(raw)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 
 @app.post("/api/social/youtube/connect")

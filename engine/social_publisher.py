@@ -69,6 +69,24 @@ def get_social_status() -> dict[str, Any]:
     }
 
 
+def save_youtube_client_secret(raw_bytes: bytes) -> dict[str, Any]:
+    """Validate and save Google OAuth Desktop client_secret JSON uploaded from the UI."""
+    try:
+        parsed = json.loads(raw_bytes.decode("utf-8"))
+    except Exception as exc:
+        raise ValueError("Invalid JSON file. Download the OAuth Desktop JSON from Google Cloud Console.") from exc
+    if not isinstance(parsed, dict) or not (parsed.get("installed") or parsed.get("web")):
+        raise ValueError("Not a Google OAuth client_secret JSON (missing 'installed' or 'web' section).")
+    entry = parsed.get("installed") or parsed.get("web") or {}
+    if not isinstance(entry, dict) or not entry.get("client_id"):
+        raise ValueError("OAuth JSON is missing 'client_id'.")
+    SECRETS_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = YT_CLIENT_SECRET.with_suffix(".tmp")
+    tmp.write_text(json.dumps(parsed, indent=2), encoding="utf-8")
+    tmp.replace(YT_CLIENT_SECRET)
+    return get_social_status()
+
+
 def save_instagram_config(ig_user_id: str, ig_access_token: str = "", ig_public_base_url: str = "") -> dict[str, Any]:
     cfg = _read_json(SOCIAL_CONFIG_FILE)
     cfg["ig_user_id"] = (ig_user_id or "").strip()

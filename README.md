@@ -141,13 +141,9 @@ For legal/licensing reasons, **third-party copyrighted Phonk MP3s are not includ
   - Click **`▶ YT Studio`** on any ready Short to copy Title + Description + Tags + Pinned Comment and open YouTube Studio.
   - Click **`◎ IG Reels`** on any ready Short to copy a native Instagram Reels caption (auto-removes `#shorts`, adds `#reels` hashtags) and open Instagram.
 - **Official YouTube Data API v3 (Direct Private Draft Upload):**
-  1. Install optional Google libraries:
-     ```powershell
-     pip install google-api-python-client google-auth-oauthlib
-     ```
-  2. Download **OAuth 2.0 Desktop** credentials from Google Cloud Console (YouTube Data API v3 enabled) and save as:
-     `storage/secrets/youtube_client_secret.json`
-  3. Open **`🧠 Project & Tech`** → **`Connect YouTube`** to sign in once.
+  1. `google-api-python-client` & `google-auth-oauthlib` are included in `requirements.txt` (auto-installed by `Ashu_Studio_AI.bat`).
+  2. Download **OAuth 2.0 Desktop** JSON from Google Cloud Console (enable **YouTube Data API v3**).
+  3. Open **`🧠 Project & Tech`** → click **`📄 Upload OAuth JSON`** → click **`Connect YouTube`** to sign in once! *(Also accessible from the **`🔗 Connect YT/IG`** button in `Studio`.)*
 - **Official Meta Instagram Graph API (Direct Reels Publish):**
   - Requires an **Instagram Business/Creator account**, long-lived Meta Graph API token, and a **public HTTPS base URL** pointing at `/media/renders/<file>` (local `127.0.0.1` videos cannot be pulled by Meta servers directly).
   - Configure inside **`🧠 Project & Tech`** → **`Save Instagram`**. All credentials stay local & gitignored in `storage/secrets/`.

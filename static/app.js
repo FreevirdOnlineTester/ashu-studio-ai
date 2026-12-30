@@ -429,13 +429,31 @@ function renderSocialStatus(soc) {
   state.social = soc || {};
   const ytB = $("#ytConnBadge");
   const igB = $("#igConnBadge");
+  const jumpBtn = $("#btnJumpSocial");
   if (ytB) {
-    ytB.textContent = soc.youtube_connected ? "Connected" : "Copy+Open Mode";
+    ytB.textContent = soc.youtube_connected ? "Connected ✓" : (soc.youtube_secret_present ? "Ready to Sign-In" : "Copy+Open Mode");
     ytB.className = soc.youtube_connected ? "pill-on" : "pill-off";
+  }
+  const setStep = (rowSel, statSel, ok, okTxt, failTxt) => {
+    const r = $(rowSel);
+    const s = $(statSel);
+    if (r) r.classList.toggle("done", !!ok);
+    if (s) s.textContent = ok ? okTxt : failTxt;
+  };
+  setStep("#ytStepLibs", "#ytStepLibsStat", soc.youtube_libs_installed, "Installed ✓", "Missing");
+  setStep("#ytStepSecret", "#ytStepSecretStat", soc.youtube_secret_present, "Uploaded ✓", "Upload JSON");
+  setStep("#ytStepAuth", "#ytStepAuthStat", soc.youtube_connected, "Connected ✓", "Click Connect");
+  if ($("#btnConnectYt")) {
+    $("#btnConnectYt").disabled = !soc.youtube_secret_present || !soc.youtube_libs_installed;
+  }
+  if (jumpBtn) {
+    const anyOn = soc.youtube_connected || (soc.instagram_configured && soc.instagram_public_url_set);
+    jumpBtn.textContent = anyOn ? "🔗 YT/IG Ready ✓" : "🔗 Connect YT/IG";
+    jumpBtn.classList.toggle("connected", anyOn);
   }
   $("#btnDisconnectYt")?.classList.toggle("hidden", !soc.youtube_connected);
   if (igB) {
-    igB.textContent = soc.instagram_configured ? (soc.instagram_public_url_set ? "API Ready" : "Token Saved") : "Copy+Open Mode";
+    igB.textContent = soc.instagram_configured ? (soc.instagram_public_url_set ? "API Ready ✓" : "Token Saved") : "Copy+Open Mode";
     igB.className = soc.instagram_configured ? "pill-on" : "pill-off";
   }
   $("#btnDisconnectIg")?.classList.toggle("hidden", !soc.instagram_configured);
@@ -737,6 +755,33 @@ function bindEvents() {
     await api(`/api/render/${state.activeJobId}/cancel`, { method: "POST" });
   });
   $("#histSearch")?.addEventListener("input", renderHistoryGrid);
+  $("#btnJumpSocial")?.addEventListener("click", () => {
+    const tabBtn = document.querySelector('.top-tab[data-tab="stack"]');
+    tabBtn?.click();
+    setTimeout(() => $("#ytConnBadge")?.closest(".stack-card")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+  });
+  $("#btnOpenRendersFolder")?.addEventListener("click", async () => {
+    try {
+      await api("/api/renders/open-folder", { method: "POST" });
+      _showToast("Opened renders folder — drag MP4 straight into YT Studio or IG!");
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+  $("#ytSecretInput")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    const fd = new FormData();
+    fd.append("file", file);
+    try {
+      const soc = await api("/api/social/youtube/secret", { method: "POST", body: fd });
+      renderSocialStatus(soc);
+      _showToast("OAuth JSON saved locally! Now click Connect YouTube.");
+    } catch (err) {
+      alert(err.message);
+    }
+  });
   $("#btnConnectYt")?.addEventListener("click", async () => {
     try {
       const soc = await api("/api/social/youtube/connect", { method: "POST" });
