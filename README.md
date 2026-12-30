@@ -189,6 +189,9 @@ python tests/smoke_test.py
 
 # Full live API check (while app is running)
 python tests/smoke_test.py --api
+
+# Fresh start: clear uploads, renders, previews & scene memory (keeps models/music/SFX/fonts)
+python scripts/reset_cache.py
 ```
 
 ---
