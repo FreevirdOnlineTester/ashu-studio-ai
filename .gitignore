@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+*.env
+client_secret*.json
+token*.json
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large runtime media (DO NOT commit copyrighted episodes, music, or renders)
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/renders/*
+!storage/renders/.gitkeep
+storage/previews/*
+!storage/previews/.gitkeep
+storage/music/*
+!storage/music/.gitkeep
+storage/music_safe/*
+!storage/music_safe/.gitkeep
+
+# Downloaded AI model weights & fonts (fetched via scripts/setup_models.py)
+models/*.onnx
+models/*.part
+!models/.gitkeep
+storage/fonts/*.ttf
+storage/fonts/*.part
+!storage/fonts/.gitkeep
+
+# Generated SFX WAVs (created via scripts/setup_models.py)
+storage/sfx/*.wav
+!storage/sfx/.gitkeep
+
+# Temporary outputs
+*.silent.mp4
+*.swap.mp4
+*.voc.wav
+*.tmp

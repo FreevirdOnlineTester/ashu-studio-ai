@@ -1,0 +1,168 @@
+{
+  "channel": {
+    "name": "Ashu Plays",
+    "handle": "@AshuPlays-hp",
+    "channel_id": "UCEDVoZo668V5nAho-IqsFlw",
+    "updated": "2026-12-30",
+    "subscribers": 207,
+    "total_views": 224175,
+    "total_videos": 587
+  },
+  "headline_insights": [
+    {
+      "label": "Sub Conversion Winner",
+      "value": "40× Higher",
+      "detail": "Anime Edit Shorts convert 0.39% viewers to subs vs 0.009% on GTA5 meme clips (z60VyVILKPQ alone won 18 subs from 1,724 views!)."
+    },
+    {
+      "label": "Highest Loop Retention",
+      "value": "213.7%",
+      "detail": "r7e5pbCMkyU (12s Demon Slayer seamless loop) was rewatched over 2.1× per viewer on average."
+    },
+    {
+      "label": "Optimal Duration",
+      "value": "10s – 13s",
+      "detail": "10–13s Shorts hit 99%–214% retention. 19s+ edits dropped to 81% retention and stalled at 25 views."
+    },
+    {
+      "label": "Signature Audio DNA",
+      "value": "127 BPM · 66% Bass",
+      "detail": "Heavy 808 Phonk dominating 65.8% sub+bass energy at -8.9 dB RMS. Instant drop (0.1–0.4s) drives subs; 4–5.8s buildup drives loops."
+    }
+  ],
+  "traffic_sources": [
+    { "source": "Shorts Feed", "views": 12892, "pct": 96.2, "minutes": 1242 },
+    { "source": "YouTube Search", "views": 411, "pct": 3.1, "minutes": 35 },
+    { "source": "Other YT Pages", "views": 95, "pct": 0.7, "minutes": 11 },
+    { "source": "Channel Page", "views": 77, "pct": 0.6, "minutes": 7 },
+    { "source": "Playlists", "views": 35, "pct": 0.3, "minutes": 4 }
+  ],
+  "categories": [
+    {
+      "id": "demon_slayer",
+      "name": "Demon Slayer (Kimetsu)",
+      "shorts": 3,
+      "views": 3555,
+      "avg_retention": 147.2,
+      "avg_engagement": 4.4,
+      "subs": 22,
+      "avg_cut_s": 0.5,
+      "avg_bpm": 135,
+      "recommended_preset": "tanjiro_4k_burst",
+      "formula": "Ultra-clean 4K warm-red saturated full 9:16, rapid 0.41s–0.58s beat cuts, emotional escalation, seamless loop."
+    },
+    {
+      "id": "naruto",
+      "name": "Naruto Shippuden",
+      "shorts": 5,
+      "views": 5431,
+      "avg_retention": 95.0,
+      "avg_engagement": 3.5,
+      "subs": 13,
+      "avg_cut_s": 0.74,
+      "avg_bpm": 126,
+      "recommended_preset": "demon_slayer_mix",
+      "formula": "Strong emotional hook + fast beat escalation, highest share rate (4 shares on log9pUjO73I)."
+    },
+    {
+      "id": "jjk",
+      "name": "Jujutsu Kaisen (JJK)",
+      "shorts": 2,
+      "views": 2161,
+      "avg_retention": 94.6,
+      "avg_engagement": 2.9,
+      "subs": 11,
+      "avg_cut_s": 0.81,
+      "avg_bpm": 104,
+      "recommended_preset": "gojo_manga_morph",
+      "formula": "Color anime intro → hard blackout drop → B&W Manga Ink morph OR solarized blue/yellow neon."
+    },
+    {
+      "id": "aot",
+      "name": "Attack on Titan (AOT)",
+      "shorts": 1,
+      "views": 686,
+      "avg_retention": 124.3,
+      "avg_engagement": 3.4,
+      "subs": 3,
+      "avg_cut_s": 1.24,
+      "avg_bpm": 108,
+      "recommended_preset": "aot_quote_drop",
+      "formula": "Word-by-word neon glowing dialogue buildup → blackout tension frame → heavy 808 slow-mo combat drop."
+    },
+    {
+      "id": "blue_lock",
+      "name": "Blue Lock",
+      "shorts": 1,
+      "views": 1088,
+      "avg_retention": 87.5,
+      "avg_engagement": 2.5,
+      "subs": 2,
+      "avg_cut_s": 1.47,
+      "avg_bpm": 185,
+      "recommended_preset": "ultra_aura",
+      "formula": "Eye-zoom close-ups, cool high-contrast highlights, rapid kinetic beat cuts."
+    },
+    {
+      "id": "black_clover",
+      "name": "Black Clover",
+      "shorts": 1,
+      "views": 642,
+      "avg_retention": 90.1,
+      "avg_engagement": 1.4,
+      "subs": 1,
+      "avg_cut_s": 0.85,
+      "avg_bpm": 128,
+      "recommended_preset": "dark_phonk_crt",
+      "formula": "Punchy 10s dark phonk energy with crisp contrast & speed lines."
+    },
+    {
+      "id": "gta6",
+      "name": "GTA 5 / 6 Viral Hooks",
+      "shorts": 4,
+      "views": 32420,
+      "avg_retention": 111.1,
+      "avg_engagement": 1.0,
+      "subs": 5,
+      "avg_cut_s": 2.69,
+      "avg_bpm": 132,
+      "recommended_preset": "gta_viral_hook",
+      "formula": "Blur-bg centered frame + white rounded-pill top hook caption + countdown timer (3..2..1..) before climax."
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming Aura Farming",
+      "shorts": 1,
+      "views": 2161,
+      "avg_retention": 102.0,
+      "avg_engagement": 0.6,
+      "subs": 1,
+      "avg_cut_s": 1.2,
+      "avg_bpm": 89,
+      "recommended_preset": "shadow_monarch",
+      "formula": "Calm dramatic opener with glowing red neon title → massive bass explosion & boss combat."
+    }
+  ],
+  "top_shorts": [
+    { "id": "z60VyVILKPQ", "cat": "Demon Slayer", "dur": 12.2, "views": 1724, "ret": 122.9, "likes": 108, "shares": 1, "subs": 18, "cuts": 29, "avg_shot": 0.41, "bpm": 152, "bass_pct": 82.4, "drop_s": 0.39, "style": "Ultra-Clean 4K Warm/Red Hyper-Cut" },
+    { "id": "r7e5pbCMkyU", "cat": "Demon Slayer", "dur": 11.0, "views": 1009, "ret": 213.7, "likes": 37, "shares": 0, "subs": 2, "cuts": 18, "avg_shot": 0.58, "bpm": 117, "bass_pct": 69.1, "drop_s": 4.18, "style": "Fiery/Icy Multi-CC + 'O P' 3D + Loop" },
+    { "id": "eJgVEmzMvzk", "cat": "JJK", "dur": 11.0, "views": 1079, "ret": 103.2, "likes": 41, "shares": 0, "subs": 8, "cuts": 4, "avg_shot": 2.20, "bpm": 96, "bass_pct": 46.5, "drop_s": 0.05, "style": "Color Anime → B&W Manga Ink Morph" },
+    { "id": "Vrl7fLGC_5M", "cat": "AOT", "dur": 12.4, "views": 686, "ret": 124.3, "likes": 23, "shares": 0, "subs": 3, "cuts": 9, "avg_shot": 1.24, "bpm": 108, "bass_pct": 82.9, "drop_s": 5.85, "style": "Word-by-Word Neon Dialogue → Drop" },
+    { "id": "log9pUjO73I", "cat": "Naruto", "dur": 12.5, "views": 987, "ret": 99.3, "likes": 47, "shares": 4, "subs": 3, "cuts": 16, "avg_shot": 0.74, "bpm": 129, "bass_pct": 55.5, "drop_s": 5.22, "style": "Drift Phonk Cowbell + Fast Cuts" },
+    { "id": "uFwJDpsnANU", "cat": "Naruto", "dur": 11.4, "views": 1859, "ret": 98.8, "likes": 47, "shares": 0, "subs": 4, "cuts": 5, "avg_shot": 1.91, "bpm": 112, "bass_pct": 41.7, "drop_s": 7.38, "style": "Triple Split Panel Hook" },
+    { "id": "qySxJpPws7Y", "cat": "JJK", "dur": 10.6, "views": 1082, "ret": 85.9, "likes": 21, "shares": 0, "subs": 3, "cuts": 12, "avg_shot": 0.81, "bpm": 112, "bass_pct": 81.5, "drop_s": 0.12, "style": "Solarized Blue/Yellow + Shockwaves" },
+    { "id": "2erPxz67QrY", "cat": "Naruto", "dur": 15.1, "views": 1580, "ret": 96.4, "likes": 49, "shares": 0, "subs": 4, "cuts": 8, "avg_shot": 1.67, "bpm": 136, "bass_pct": 56.4, "drop_s": 4.06, "style": "Warm Red Escalation AMV" },
+    { "id": "IomSaOS2gj8", "cat": "Blue Lock", "dur": 11.8, "views": 1088, "ret": 87.5, "likes": 27, "shares": 0, "subs": 2, "cuts": 7, "avg_shot": 1.47, "bpm": 185, "bass_pct": 76.6, "drop_s": 5.13, "style": "Eye-Zoom Lock High Contrast" },
+    { "id": "O2wsoprJT0o", "cat": "GTA 5", "dur": 16.1, "views": 22135, "ret": 98.8, "likes": 133, "shares": 0, "subs": 2, "cuts": 5, "avg_shot": 2.69, "bpm": 129, "bass_pct": 42.5, "drop_s": 0.26, "style": "White Pill Hook + Countdown Timer" },
+    { "id": "Sg2uelAk13s", "cat": "GTA 5", "dur": 10.1, "views": 6305, "ret": 135.3, "likes": 36, "shares": 1, "subs": 1, "cuts": 1, "avg_shot": 5.03, "bpm": 136, "bass_pct": 50.3, "drop_s": 3.58, "style": "Single-Take Viral Stunt Loop" },
+    { "id": "GQ_bKmbdHEU", "cat": "Gaming Aura", "dur": 12.7, "views": 2161, "ret": 102.0, "likes": 11, "shares": 0, "subs": 1, "cuts": 0, "avg_shot": 12.7, "bpm": 89, "bass_pct": 82.9, "drop_s": 7.96, "style": "Neon Red 'Aura Farming' Opener" }
+  ],
+  "audio_dna": {
+    "avg_bpm": 127.4,
+    "bpm_range": [96, 152],
+    "avg_bass_plus_sub_pct": 65.8,
+    "avg_rms_db": -8.9,
+    "instant_drop_window_s": [0.05, 0.4],
+    "buildup_drop_window_s": [4.0, 5.8]
+  }
+}

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashu Studio AI — Auto Shorts Director</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=29" />
+</head>
+<body>
+  <div class="soft-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- CLEAN LIGHT TOPBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">⚡</div>
+        <div class="brand-text">
+          <h1>Ashu Studio <span>AI</span></h1>
+          <p>Auto YouTube Shorts Director · 100% Local</p>
+        </div>
+      </div>
+
+      <nav class="top-tabs" role="tablist" aria-label="Workspace views">
+        <button type="button" class="top-tab active" data-tab="studio" role="tab" aria-selected="true">🎬 Studio</button>
+        <button type="button" class="top-tab" data-tab="styles" role="tab" aria-selected="false">✨ Styles &amp; Guide</button>
+        <button type="button" class="top-tab" data-tab="stack" role="tab" aria-selected="false">🧠 Project &amp; Tech</button>
+      </nav>
+
+      <div class="ai-strip">
+        <span class="status-pill live"><i class="dot"></i><span id="ollamaBadgeTxt">Checking AI Team...</span></span>
+        <span class="status-pill" id="modelsBadgeTxt">7 ONNX · 7 SFX · Never-Repeat</span>
+      </div>
+    </header>
+
+    <!-- TAB 1: STUDIO -->
+    <div id="tabStudio" class="tab-view">
+    <!-- MAIN 2-COLUMN LIGHT WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT: SIMPLE 3-STEP INPUT -->
+      <section class="panel input-pane">
+        <!-- STEP 01 -->
+        <div class="block">
+          <div class="step-head">
+            <span class="step-num">01</span>
+            <h2>Pick Category</h2>
+          </div>
+          <div id="categoryGrid" class="cat-grid"></div>
+        </div>
+
+        <!-- STEP 02 -->
+        <div class="block">
+          <div class="step-head">
+            <span class="step-num">02</span>
+            <h2>Edit Style</h2>
+          </div>
+          <div class="mode-cards" id="styleSeg">
+            <button type="button" class="mode-card active" data-style="dialogue_aura">
+              <div class="mc-icon">🎬</div>
+              <div class="mc-title">Story Arc → Drop</div>
+              <div class="mc-sub">Real scene · active subs · 7-SFX climax</div>
+            </button>
+            <button type="button" class="mode-card" data-style="ai_hook_aura">
+              <div class="mc-icon">🔥</div>
+              <div class="mc-title">AI Voice Hook</div>
+              <div class="mc-sub">Neural trailer voice → Boom → Aura</div>
+            </button>
+            <button type="button" class="mode-card" data-style="phonk">
+              <div class="mc-icon">⚡</div>
+              <div class="mc-title">Pure Phonk</div>
+              <div class="mc-sub">Beat-synced fast cuts &amp; drops</div>
+            </button>
+          </div>
+
+          <div class="mini-row">
+            <div class="pill-group">
+              <span class="mini-lbl">Audio</span>
+              <div class="seg" id="langSeg">
+                <button type="button" class="seg-btn active" data-lang="auto">Auto</button>
+                <button type="button" class="seg-btn" data-lang="en">EN</button>
+                <button type="button" class="seg-btn" data-lang="hi">HI</button>
+                <button type="button" class="seg-btn" data-lang="ja">JA</button>
+              </div>
+            </div>
+            <div class="pill-group">
+              <span class="mini-lbl">Quality</span>
+              <div class="seg" id="qualSeg">
+                <button type="button" class="seg-btn active" data-qual="fast">30fps</button>
+                <button type="button" class="seg-btn" data-qual="ultra">60fps</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 03 -->
+        <div class="block">
+          <div class="step-head between">
+            <div class="step-left">
+              <span class="step-num">03</span>
+              <h2>Upload Footage</h2>
+            </div>
+            <button type="button" id="btnClearUploads" class="ghost-link hidden">Clear all</button>
+          </div>
+
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept=".mp4,.mov,.mkv,.webm,.avi" multiple hidden />
+            <div class="dz-icon">☁️</div>
+            <div class="dz-main">Drop episode(s) or gameplay clip(s)</div>
+            <div class="dz-sub">MP4 · MKV · MOV · WEBM · Processed locally on your PC</div>
+          </label>
+
+          <div class="url-row">
+            <input type="url" id="ytUrlInput" class="url-input" placeholder="Or paste YouTube / trailer / gameplay URL (max 15m)..." />
+            <button type="button" id="btnFetchUrl" class="url-btn">Fetch</button>
+          </div>
+
+          <div id="fileList" class="file-list"></div>
+        </div>
+
+        <!-- CTA -->
+        <button type="button" id="btnAutoEdit" class="cta-btn" disabled>
+          Upload a video to start
+        </button>
+
+        <!-- PROGRESS -->
+        <div id="progressCard" class="prog-card hidden">
+          <div class="prog-header">
+            <span id="progStage">Initializing AI team...</span>
+            <div class="prog-right">
+              <b id="progPct">0%</b>
+              <button type="button" id="btnCancelJob" class="cancel-btn">Stop</button>
+            </div>
+          </div>
+          <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
+          <div class="stage-chips" id="stageChips">
+            <span data-s="scan">Scan</span>
+            <span data-s="vad">VAD/Voice</span>
+            <span data-s="camera">3-AI Cam</span>
+            <span data-s="phonk">Mood Song</span>
+            <span data-s="render">Render</span>
+            <span data-s="title">Cover+Title</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: CLEAN OUTPUT STAGE -->
+      <section class="panel output-pane">
+        <div class="step-head between">
+          <div class="step-left">
+            <span class="step-num soft">✦</span>
+            <h2>Ready Shorts</h2>
+          </div>
+          <div class="out-head-btns">
+            <button type="button" id="btnDownloadAllZip" class="zip-btn hidden">⬇ ZIP Pack</button>
+            <button type="button" id="btnClearOutputs" class="ghost-link hidden">Clear</button>
+          </div>
+        </div>
+
+        <div id="emptyOutput" class="stage-empty">
+          <div class="mock-phone">
+            <div class="mock-notch"></div>
+            <div class="mock-play">▶</div>
+            <div class="mock-ratio">9 : 16</div>
+            <div class="mock-bars"><i></i><i></i><i></i></div>
+          </div>
+          <h3>Your edited Short appears here</h3>
+          <p>3-AI camera keeps every character centered, mood AI matches the best Phonk track, 7 SFX nail the drop, and a 4K-enhanced cover frame saves automatically.</p>
+        </div>
+
+        <div id="outputGrid" class="output-list"></div>
+      </section>
+    </main>
+
+    <!-- HISTORY DRAWER -->
+    <details class="panel history-drawer">
+      <summary>
+        <span>📂 Previously Edited Shorts</span>
+        <span class="hist-right">
+          <button type="button" id="btnResetMemory" class="mem-btn" title="Allow re-using older scenes from uploaded episodes">Reset Scene Memory</button>
+          <span class="hist-badge" id="histCount">0</span>
+        </span>
+      </summary>
+      <div class="hist-tools">
+        <input type="text" id="histSearch" class="hist-search" placeholder="Filter by title, category, or filename..." />
+      </div>
+      <div id="historyGrid" class="history-grid"></div>
+    </details>
+    </div>
+
+    <!-- TAB 3 (MIDDLE NAV): EDIT STYLES, RETENTION TIMELINE & VISUAL GUIDE -->
+    <section id="tabStyles" class="tab-view hidden">
+      <div class="panel stack-card stack-wide">
+        <div class="step-head"><span class="step-num">FLOW</span><h2>Anatomy of a Viral Short (0.0s → Loop)</h2></div>
+        <div class="tl-bar">
+          <div class="tl-seg s1"><b>0.0s – 0.4s</b><span>Hook + UI Pop SFX</span></div>
+          <div class="tl-seg s2"><b>Act 1 · Buildup</b><span>Loud Voice · Sidechain · Pill Subs</span></div>
+          <div class="tl-seg s3"><b>DROP</b><span>Cut Snap · Flash · RGB · 0.65s Slow-Mo</span></div>
+          <div class="tl-seg s4"><b>Act 3 · Climax</b><span>Aura Rim-Glow · Pattern Zoom · Phonk</span></div>
+          <div class="tl-seg s5"><b>END</b><span>Seamless Flash Loop</span></div>
+        </div>
+      </div>
+
+      <div class="panel stack-card stack-wide">
+        <div class="step-head"><span class="step-num soft">3 MODES</span><h2>Main Edit Styles (Kab Kaunsa Choose Karein)</h2></div>
+        <div class="guide-3">
+          <div class="g-card">
+            <div class="g-badge">BEST FOR ANIME</div>
+            <h3>🎬 Story Arc → Drop</h3>
+            <p>Ek hi contiguous 18–26s dramatic scene pick karta hai. Loud crystal dialogue (-13 dB), active-word pill captions, phir exact shot-cut pe bass drop + aura climax + seamless flash loop.</p>
+            <div class="g-tags"><span>Solo Leveling</span><span>JJK</span><span>AOT</span><span>Gaming Clutches</span></div>
+          </div>
+          <div class="g-card">
+            <div class="g-badge amber">TRAILER VIBE</div>
+            <h3>🔥 AI Voice Hook</h3>
+            <p>Ollama punchy hook line likhta hai aur neural TTS trailer voice (edge-tts) opening mein play hoti hai — phir sub-boom drop aur high-energy Phonk montage.</p>
+            <div class="g-tags"><span>GTA 6</span><span>Lore Edits</span><span>No-Dialogue Clips</span></div>
+          </div>
+          <div class="g-card">
+            <div class="g-badge rose">FAST AMV</div>
+            <h3>⚡ Pure Phonk</h3>
+            <p>Zero dialogue buildup — sidha beat-synced fast cuts, aggressive zoom pulses aur 129–172 BPM Phonk drops for pure adrenaline hype.</p>
+            <div class="g-tags"><span>Demon Slayer</span><span>Blue Lock</span><span>THE FINALS</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel stack-card stack-wide">
+        <div class="step-head"><span class="step-num">LOOK</span><h2>Viral Typography &amp; Blur Styles (Auto-Applied)</h2></div>
+        <div class="guide-3">
+          <div class="look-card dark">
+            <div class="lk-kicker cyan">SOLO LEVELING</div>
+            <div class="lk-big">PURE CHILLS</div>
+            <div class="lk-line cyan"></div>
+            <div class="lk-cap">WATCH HIS <em class="cyan">EYES</em></div>
+            <p class="lk-note">Dark Aura Anime · Bebas Neue Dual-Font + Ice-Cyan Pill</p>
+          </div>
+          <div class="look-card dark">
+            <div class="lk-kicker gold">DEMON SLAYER</div>
+            <div class="lk-big">NO MERCY</div>
+            <div class="lk-line gold"></div>
+            <div class="lk-cap">KEEP <em class="gold">COMING</em></div>
+            <p class="lk-note">Fire/Hype Shonen · Amber Glow + Gold Pill</p>
+          </div>
+          <div class="look-card dark">
+            <div class="lk-kicker white">THE FINALS</div>
+            <div class="lk-pill">WAIT FOR THE CLUTCH</div>
+            <div class="lk-cap">OH HE <em class="emerald">HIT</em> THAT</div>
+            <p class="lk-note">Gaming Formula (22K winner) · White Pill + Emerald Pill</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel stack-card">
+        <div class="step-head"><span class="step-num">FX</span><h2>8 Pro Retention Effects Inside Every Edit</h2></div>
+        <div id="fxGuideGrid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CLEAN NON-DUPLICATE PROJECT, CREATOR & TECH -->
+    <section id="tabStack" class="tab-view hidden">
+      <!-- 1. CREATOR & PROJECT DETAILS -->
+      <div class="panel creator-card">
+        <div class="creator-left">
+          <div class="creator-avatar">⚡</div>
+          <div>
+            <h2>Ashu Studio AI <span class="lic-badge">v2 · Local</span></h2>
+            <p class="creator-sub">Built for <strong>Ashu Plays (@AshuPlays-hp)</strong> · Anime Edits &amp; Gaming Clutches (GTA 6, THE FINALS, ARC Raiders)</p>
+            <div class="creator-meta">
+              <span>📅 Created: 2026-12-30</span>
+              <span>🔒 100% Local (No Cloud API)</span>
+              <span>🆔 UCEDVoZo668V5nAho-IqsFlw</span>
+            </div>
+          </div>
+        </div>
+        <div id="stackKpis" class="creator-kpis"></div>
+      </div>
+
+      <!-- 2. SINGLE UNIFIED TECH, MODELS, AUTHORS & LICENSES TABLE (ZERO DUPLICATES) -->
+      <div class="panel stack-card stack-wide">
+        <div class="step-head"><span class="step-num">TECH</span><h2>All Models, Libraries &amp; Licenses (Single Table)</h2></div>
+        <div id="licensesWrap"></div>
+      </div>
+
+      <!-- 3. EDITING PIPELINE & SKILLS -->
+      <div class="panel stack-card stack-wide">
+        <div class="step-head"><span class="step-num soft">PRO</span><h2>Editing Pipeline &amp; Auto-Skills</h2></div>
+        <div id="skillsGrid" class="skills-grid"></div>
+      </div>
+
+      <!-- 4. VIRAL PHONK MUSIC LIBRARY -->
+      <div class="panel stack-card">
+        <div class="step-head"><span class="step-num">🎵</span><h2>Viral Phonk Music Library</h2></div>
+        <div id="musicTableWrap" class="music-table-wrap"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js?v=29"></script>
+</body>
+</html>
