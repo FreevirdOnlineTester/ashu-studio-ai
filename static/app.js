@@ -10,7 +10,6 @@ const state = {
   isUploading: false,
   lastOutputFiles: [],
   allHistory: [],
-  social: { youtube_connected: false, instagram_configured: false, instagram_public_url_set: false },
 };
 
 const $ = (s) => document.querySelector(s);
@@ -31,14 +30,12 @@ async function api(url, opts = {}) {
 
 async function init() {
   bindEvents();
-  const [catData, aiData, socData] = await Promise.all([
+  const [catData, aiData] = await Promise.all([
     api("/api/categories"),
     api("/api/ai-status").catch(() => null),
-    api("/api/social/status").catch(() => null),
     loadVideos(),
     loadHistory(),
   ]);
-  if (socData) renderSocialStatus(socData);
   state.categories = catData.categories || [];
   renderCategories();
   updateGoButton();
@@ -416,60 +413,6 @@ function pollJob(jobId) {
   }, 850);
 }
 
-function _showToast(msg) {
-  const t = $("#toast");
-  if (!t) return;
-  t.textContent = msg;
-  t.classList.remove("hidden");
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
-}
-
-function renderSocialStatus(soc) {
-  state.social = soc || {};
-  const ytB = $("#ytConnBadge");
-  const igB = $("#igConnBadge");
-  const jumpBtn = $("#btnJumpSocial");
-  if (ytB) {
-    ytB.textContent = soc.youtube_connected ? "Connected ✓" : (soc.youtube_secret_present ? "Ready to Sign-In" : "Copy+Open Mode");
-    ytB.className = soc.youtube_connected ? "pill-on" : "pill-off";
-  }
-  const setStep = (rowSel, statSel, ok, okTxt, failTxt) => {
-    const r = $(rowSel);
-    const s = $(statSel);
-    if (r) r.classList.toggle("done", !!ok);
-    if (s) s.textContent = ok ? okTxt : failTxt;
-  };
-  setStep("#ytStepLibs", "#ytStepLibsStat", soc.youtube_libs_installed, "Installed ✓", "Missing");
-  setStep("#ytStepSecret", "#ytStepSecretStat", soc.youtube_secret_present, "Uploaded ✓", "Upload JSON");
-  setStep("#ytStepAuth", "#ytStepAuthStat", soc.youtube_connected, "Connected ✓", "Click Connect");
-  if ($("#btnConnectYt")) {
-    $("#btnConnectYt").disabled = !soc.youtube_secret_present || !soc.youtube_libs_installed;
-  }
-  if (jumpBtn) {
-    const anyOn = soc.youtube_connected || (soc.instagram_configured && soc.instagram_public_url_set);
-    jumpBtn.textContent = anyOn ? "🔗 YT/IG Ready ✓" : "🔗 Connect YT/IG";
-    jumpBtn.classList.toggle("connected", anyOn);
-  }
-  $("#btnDisconnectYt")?.classList.toggle("hidden", !soc.youtube_connected);
-  if (igB) {
-    igB.textContent = soc.instagram_configured ? (soc.instagram_public_url_set ? "API Ready ✓" : "Token Saved") : "Copy+Open Mode";
-    igB.className = soc.instagram_configured ? "pill-on" : "pill-off";
-  }
-  $("#btnDisconnectIg")?.classList.toggle("hidden", !soc.instagram_configured);
-  if ($("#igUserId") && soc.ig_user_id) $("#igUserId").value = soc.ig_user_id;
-  if ($("#igPublicUrl") && soc.ig_public_base_url) $("#igPublicUrl").value = soc.ig_public_base_url;
-}
-
-function _buildIgCaptionClient(yt, songLabel, category) {
-  const title = yt.title || `${category || "Anime"} Edit`;
-  const pin = yt.pinned_comment || "";
-  const rawHash = (yt.hashtags || "").split(/\s+/).filter((t) => t.startsWith("#") && !["#shorts", "#youtubeshorts"].includes(t.toLowerCase()));
-  const extras = ["#reels", "#instagramreels", "#animeedits", "#phonk", "#viralreels", "#explorepage"];
-  extras.forEach((ex) => { if (!rawHash.some((t) => t.toLowerCase() === ex)) rawHash.push(ex); });
-  return [title, pin ? `\n${pin}` : "", songLabel ? `\nMusic: ${songLabel}` : "", `\n\n${rawHash.slice(0, 12).join(" ")}`].join("");
-}
-
 function _copyWithFlash(btn, text, origLabel) {
   navigator.clipboard?.writeText(text || "");
   btn.textContent = "Copied ✓";
@@ -535,8 +478,7 @@ function renderOutputs(items) {
           ${item.srt_url ? `<a class="btn-sec" href="${item.srt_url}" download="${item.srt_filename || 'captions.srt'}" title="Download SRT captions for CapCut / Premiere">📝 SRT</a>` : ""}
           ${item.can_swap_song ? `<button type="button" class="btn-sec btn-swap" title="Swap Phonk track in ~2s without re-rendering">🎵 Swap</button>` : ""}
           <button type="button" class="btn-sec btn-copy-all">Copy All</button>
-          <button type="button" class="btn-yt" title="Upload Private Draft or copy all details & open YouTube Studio">▶ YT Studio</button>
-          <button type="button" class="btn-ig" title="Publish Reel via API or copy Reels caption & open Instagram">◎ IG Reels</button>
+          <a class="btn-sec" href="https://studio.youtube.com/" target="_blank" rel="noopener" title="Open YouTube Studio">📤 Studio</a>
           <button type="button" class="fb-btn ${item.rating === "viral" ? "active-viral" : ""}" data-r="viral" title="Mark viral so AI favors this song/hook">🔥</button>
           <button type="button" class="fb-btn ${item.rating === "avg" ? "active-avg" : ""}" data-r="avg" title="Mark average">😐</button>
         </div>
@@ -549,55 +491,6 @@ function renderOutputs(items) {
     row.querySelector('[data-k="tags"]').onclick = (e) => _copyWithFlash(e.currentTarget, ytTags || ytHash, "Copy");
     row.querySelector('[data-k="pin"]')?.addEventListener("click", (e) => _copyWithFlash(e.currentTarget, ytPin, "Copy"));
     row.querySelector(".btn-copy-all").onclick = (e) => _copyWithFlash(e.currentTarget, `TITLE:\n${ytTitle}\n\nDESCRIPTION:\n${ytDesc}\n\nTAGS:\n${ytTags}\n\nPINNED COMMENT:\n${ytPin}`, "Copy All");
-    row.querySelector(".btn-yt").onclick = async (e) => {
-      const btn = e.currentTarget;
-      const ytPack = `TITLE:\n${ytTitle}\n\nDESCRIPTION:\n${ytDesc}\n\nTAGS:\n${ytTags}\n\nPINNED COMMENT:\n${ytPin}`;
-      if (state.social?.youtube_connected) {
-        btn.disabled = true;
-        btn.textContent = "Uploading...";
-        try {
-          const r = await api(`/api/renders/${encodeURIComponent(item.filename)}/publish/youtube`, {
-            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ privacy: "private" }),
-          });
-          _showToast("Uploaded to YouTube as Private Draft!");
-          window.open(r.url || "https://studio.youtube.com/", "_blank", "noopener");
-        } catch (err) {
-          _showToast(`API upload failed — copied details instead (${err.message})`);
-          navigator.clipboard?.writeText(ytPack);
-          window.open("https://studio.youtube.com/", "_blank", "noopener");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "▶ YT Studio";
-        }
-      } else {
-        navigator.clipboard?.writeText(ytPack);
-        _showToast("YT Title, Desc & Tags copied! Paste in YT Studio.");
-        window.open("https://studio.youtube.com/", "_blank", "noopener");
-      }
-    };
-    row.querySelector(".btn-ig").onclick = async (e) => {
-      const btn = e.currentTarget;
-      const igCap = yt.instagram_caption || _buildIgCaptionClient(yt, item.song_label || "", item.category || "Anime");
-      if (state.social?.instagram_configured && state.social?.instagram_public_url_set) {
-        btn.disabled = true;
-        btn.textContent = "Posting...";
-        try {
-          await api(`/api/renders/${encodeURIComponent(item.filename)}/publish/instagram`, { method: "POST" });
-          _showToast("Reel published to Instagram!");
-        } catch (err) {
-          navigator.clipboard?.writeText(igCap);
-          _showToast(`Copied Reels caption — post manually (${err.message})`);
-          window.open("https://www.instagram.com/", "_blank", "noopener");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "◎ IG Reels";
-        }
-      } else {
-        navigator.clipboard?.writeText(igCap);
-        _showToast("Instagram Reels caption copied! Paste while posting.");
-        window.open("https://www.instagram.com/", "_blank", "noopener");
-      }
-    };
     row.querySelector(".btn-swap")?.addEventListener("click", async (e) => {
       const btn = e.currentTarget;
       btn.disabled = true;
@@ -755,68 +648,6 @@ function bindEvents() {
     await api(`/api/render/${state.activeJobId}/cancel`, { method: "POST" });
   });
   $("#histSearch")?.addEventListener("input", renderHistoryGrid);
-  $("#btnJumpSocial")?.addEventListener("click", () => {
-    const tabBtn = document.querySelector('.top-tab[data-tab="stack"]');
-    tabBtn?.click();
-    setTimeout(() => $("#ytConnBadge")?.closest(".stack-card")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
-  });
-  $("#btnOpenRendersFolder")?.addEventListener("click", async () => {
-    try {
-      await api("/api/renders/open-folder", { method: "POST" });
-      _showToast("Opened renders folder — drag MP4 straight into YT Studio or IG!");
-    } catch (err) {
-      alert(err.message);
-    }
-  });
-  $("#ytSecretInput")?.addEventListener("change", async (e) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
-    const fd = new FormData();
-    fd.append("file", file);
-    try {
-      const soc = await api("/api/social/youtube/secret", { method: "POST", body: fd });
-      renderSocialStatus(soc);
-      _showToast("OAuth JSON saved locally! Now click Connect YouTube.");
-    } catch (err) {
-      alert(err.message);
-    }
-  });
-  $("#btnConnectYt")?.addEventListener("click", async () => {
-    try {
-      const soc = await api("/api/social/youtube/connect", { method: "POST" });
-      renderSocialStatus(soc);
-      _showToast("YouTube connected!");
-    } catch (err) {
-      alert(err.message);
-    }
-  });
-  $("#btnDisconnectYt")?.addEventListener("click", async () => {
-    renderSocialStatus(await api("/api/social/youtube/disconnect", { method: "POST" }));
-    _showToast("YouTube disconnected.");
-  });
-  $("#btnSaveIg")?.addEventListener("click", async () => {
-    try {
-      const soc = await api("/api/social/instagram/config", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ig_user_id: $("#igUserId").value.trim(),
-          ig_access_token: $("#igToken").value.trim(),
-          ig_public_base_url: $("#igPublicUrl").value.trim(),
-        }),
-      });
-      $("#igToken").value = "";
-      renderSocialStatus(soc);
-      _showToast("Instagram settings saved locally!");
-    } catch (err) {
-      alert(err.message);
-    }
-  });
-  $("#btnDisconnectIg")?.addEventListener("click", async () => {
-    renderSocialStatus(await api("/api/social/instagram/disconnect", { method: "POST" }));
-    _showToast("Instagram disconnected.");
-  });
 
   $("#btnAutoEdit").onclick = startAutoEdit;
   $("#btnResetMemory")?.addEventListener("click", async (e) => {

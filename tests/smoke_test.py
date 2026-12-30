@@ -42,15 +42,10 @@ def check_api() -> None:
     assert r_ren.status_code == 200
     r_cancel = httpx.post(f"{API}/api/render/nonexistent_test/cancel", timeout=5)
     assert r_cancel.status_code == 200
-    r_social = httpx.get(f"{API}/api/social/status", timeout=5)
-    assert r_social.status_code == 200
-    social = r_social.json()
-    assert "youtube_connected" in social and "instagram_configured" in social, f"Unexpected social status: {social}"
     print(
         f"OK  api: HOME=200 | ONNX={len(ai['models'])} | vocal_iso={ai['vocal_iso_ready']} | "
         f"auto_editor={ai['auto_editor_ready']} | music={ai['music_tracks']} | "
-        f"whisper={ai['whisper_model']} | renders={len(r_ren.json()['renders'])} | "
-        f"yt_connected={social['youtube_connected']} | ig_configured={social['instagram_configured']}"
+        f"whisper={ai['whisper_model']} | renders={len(r_ren.json()['renders'])}"
     )
 
 

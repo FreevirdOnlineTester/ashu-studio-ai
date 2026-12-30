@@ -55,16 +55,6 @@ from engine.story_editor import (
 )
 from engine.voice_hooks import build_ai_voice_hook
 from engine.vocal_iso import is_vocal_iso_ready
-from engine.social_publisher import (
-    build_instagram_caption,
-    connect_youtube_oauth,
-    disconnect_social,
-    get_social_status,
-    publish_instagram_reel,
-    save_instagram_config,
-    save_youtube_client_secret,
-    upload_youtube_short,
-)
 
 # ---------------------------------------------------------------------------
 # Paths & App Setup
@@ -460,8 +450,6 @@ def _ensure_viral_tags(yt_meta: dict[str, Any], cat_label: str, song_label: str 
         out["description"] = f"{title}\n\n" + (f"Music: {song_label}\n" if song_label else "") + f"\n{hashtags}"
     if not str(out.get("pinned_comment") or "").strip():
         out["pinned_comment"] = _build_pinned_comment(cat_label, is_gaming=is_gaming)
-    if not str(out.get("instagram_caption") or "").strip():
-        out["instagram_caption"] = build_instagram_caption(out, song_label=song_label, category=cat_label)
     return out
 
 
@@ -554,101 +542,6 @@ def api_swap_render_song(filename: str, req: SwapSongReq) -> dict[str, Any]:
 class FeedbackReq(BaseModel):
     filename: str
     rating: str  # "viral" | "avg"
-
-
-@app.get("/api/social/status")
-def api_social_status() -> dict[str, Any]:
-    return get_social_status()
-
-
-class IgConfigReq(BaseModel):
-    ig_user_id: str = ""
-    ig_access_token: str = ""
-    ig_public_base_url: str = ""
-
-
-@app.post("/api/social/instagram/config")
-def api_social_ig_config(req: IgConfigReq) -> dict[str, Any]:
-    return save_instagram_config(req.ig_user_id, req.ig_access_token, req.ig_public_base_url)
-
-
-@app.post("/api/renders/open-folder")
-def api_open_renders_folder() -> dict[str, Any]:
-    """Open local renders folder in the OS file explorer for fast drag-and-drop upload."""
-    RENDERS_DIR.mkdir(parents=True, exist_ok=True)
-    try:
-        if os.name == "nt":
-            os.startfile(str(RENDERS_DIR))  # type: ignore[attr-defined]
-        else:
-            subprocess.Popen(["xdg-open", str(RENDERS_DIR)])
-        return {"ok": True, "path": str(RENDERS_DIR)}
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Could not open folder: {exc}")
-
-
-@app.post("/api/social/youtube/secret")
-async def api_social_yt_secret(file: UploadFile = File(...)) -> dict[str, Any]:
-    raw = await file.read()
-    if len(raw) > 200_000:
-        raise HTTPException(status_code=400, detail="File too large for OAuth JSON.")
-    try:
-        return save_youtube_client_secret(raw)
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
-
-
-@app.post("/api/social/youtube/connect")
-def api_social_yt_connect() -> dict[str, Any]:
-    try:
-        return connect_youtube_oauth()
-    except Exception as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
-
-
-@app.post("/api/social/{platform}/disconnect")
-def api_social_disconnect(platform: str) -> dict[str, Any]:
-    if platform not in ("youtube", "instagram"):
-        raise HTTPException(status_code=400, detail="Unknown platform")
-    return disconnect_social(platform)
-
-
-class SocialUploadReq(BaseModel):
-    privacy: str = "private"
-
-
-@app.post("/api/renders/{filename}/publish/youtube")
-def api_publish_youtube(filename: str, req: SocialUploadReq) -> dict[str, Any]:
-    target = _resolve_in(RENDERS_DIR, filename)
-    if not target.exists():
-        raise HTTPException(status_code=404, detail="Rendered video not found.")
-    saved = _read_json(RENDERS_META_PATH).get(target.name) or {}
-    yt = saved.get("youtube") or {}
-    tags_list = [t.strip() for t in str(yt.get("tags") or "").split(",") if t.strip()]
-    try:
-        return upload_youtube_short(
-            video_path=target,
-            title=str(yt.get("title") or target.stem),
-            description=str(yt.get("description") or ""),
-            tags=tags_list,
-            privacy=req.privacy,
-            is_gaming=bool(saved.get("is_gaming", False)),
-        )
-    except Exception as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
-
-
-@app.post("/api/renders/{filename}/publish/instagram")
-def api_publish_instagram(filename: str) -> dict[str, Any]:
-    target = _resolve_in(RENDERS_DIR, filename)
-    if not target.exists():
-        raise HTTPException(status_code=404, detail="Rendered video not found.")
-    saved = _read_json(RENDERS_META_PATH).get(target.name) or {}
-    yt = saved.get("youtube") or {}
-    ig_cap = str(yt.get("instagram_caption") or build_instagram_caption(yt, saved.get("song_label", ""), saved.get("category", "Anime")))
-    try:
-        return publish_instagram_reel(target.name, ig_cap)
-    except Exception as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
 
 
 @app.post("/api/feedback")

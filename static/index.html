@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=31" />
+  <link rel="stylesheet" href="/static/styles.css?v=29" />
 </head>
 <body>
   <div class="soft-bg" aria-hidden="true"></div>
@@ -31,7 +31,7 @@
 
       <div class="ai-strip">
         <span class="status-pill live"><i class="dot"></i><span id="ollamaBadgeTxt">Checking AI Team...</span></span>
-        <span class="status-pill" id="modelsBadgeTxt">8 ONNX · 8 SFX · Never-Repeat</span>
+        <span class="status-pill" id="modelsBadgeTxt">7 ONNX · 7 SFX · Never-Repeat</span>
       </div>
     </header>
 
@@ -153,8 +153,6 @@
             <h2>Ready Shorts</h2>
           </div>
           <div class="out-head-btns">
-            <button type="button" id="btnJumpSocial" class="head-chip-btn" title="Connect YouTube & Instagram">🔗 Connect YT/IG</button>
-            <button type="button" id="btnOpenRendersFolder" class="head-chip-btn" title="Open edited MP4 folder to drag into YT Studio or Instagram">📂 Folder</button>
             <button type="button" id="btnDownloadAllZip" class="zip-btn hidden">⬇ ZIP Pack</button>
             <button type="button" id="btnClearOutputs" class="ghost-link hidden">Clear</button>
           </div>
@@ -279,52 +277,6 @@
         <div id="stackKpis" class="creator-kpis"></div>
       </div>
 
-      <!-- 1.5 CONNECT YOUTUBE & INSTAGRAM -->
-      <div class="panel stack-card stack-wide">
-        <div class="step-head"><span class="step-num">SYNC</span><h2>Connect YouTube &amp; Instagram (1-Click Upload / Share)</h2></div>
-        <div class="social-grid">
-          <div class="soc-box">
-            <div class="soc-top">
-              <strong>▶ YouTube Data API v3</strong>
-              <span id="ytConnBadge" class="pill-off">Copy+Open Mode</span>
-            </div>
-            <div class="soc-steps">
-              <div class="soc-step" id="ytStepLibs"><span>1. Google API Libraries</span><b id="ytStepLibsStat">Checking...</b></div>
-              <div class="soc-step" id="ytStepSecret"><span>2. OAuth Desktop JSON</span><b id="ytStepSecretStat">Missing</b></div>
-              <div class="soc-step" id="ytStepAuth"><span>3. Channel Sign-In</span><b id="ytStepAuthStat">Not connected</b></div>
-            </div>
-            <p class="soc-desc">Download OAuth Desktop JSON from <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud Console</a> (enable <b>YouTube Data API v3</b>) and upload it directly below — no folder hunting!</p>
-            <div class="soc-actions" style="flex-wrap:wrap;">
-              <label class="soc-file-btn">
-                <input type="file" id="ytSecretInput" accept=".json,application/json" hidden />
-                📄 Upload OAuth JSON
-              </label>
-              <button type="button" id="btnConnectYt" class="btn-sec">Connect YouTube</button>
-              <button type="button" id="btnDisconnectYt" class="cancel-btn hidden">Disconnect</button>
-            </div>
-          </div>
-
-          <div class="soc-box">
-            <div class="soc-top">
-              <strong>◎ Instagram Graph API (Reels)</strong>
-              <span id="igConnBadge" class="pill-off">Copy+Open Mode</span>
-            </div>
-            <div class="soc-fields">
-              <input type="text" id="igUserId" class="url-input" placeholder="IG Business User ID" />
-              <input type="password" id="igToken" class="url-input" placeholder="Meta Access Token (saved locally only)" />
-              <input type="url" id="igPublicUrl" class="url-input" placeholder="Public HTTPS base URL (optional, e.g. tunnel)" />
-            </div>
-            <div class="soc-actions">
-              <button type="button" id="btnSaveIg" class="btn-sec">Save Instagram</button>
-              <button type="button" id="btnDisconnectIg" class="cancel-btn hidden">Disconnect</button>
-            </div>
-          </div>
-        </div>
-        <div class="lic-note" style="margin-top:12px;">
-          <strong>Day-1 Ready (No Keys Needed):</strong> Even without API keys, clicking <b>YT Studio</b> or <b>IG Reels</b> on any Ready Short automatically copies the tailored Title, Description, Tags / Hashtags &amp; Pinned Comment to your clipboard and opens the upload page in 1 click! All credentials stay strictly inside gitignored <code>storage/secrets/</code>.
-        </div>
-      </div>
-
       <!-- 2. SINGLE UNIFIED TECH, MODELS, AUTHORS & LICENSES TABLE (ZERO DUPLICATES) -->
       <div class="panel stack-card stack-wide">
         <div class="step-head"><span class="step-num">TECH</span><h2>All Models, Libraries &amp; Licenses (Single Table)</h2></div>
@@ -345,7 +297,6 @@
     </section>
   </div>
 
-  <div id="toast" class="toast hidden" role="status"></div>
-  <script src="/static/app.js?v=31"></script>
+  <script src="/static/app.js?v=29"></script>
 </body>
 </html>
