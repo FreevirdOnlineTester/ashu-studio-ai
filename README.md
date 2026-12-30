@@ -56,7 +56,7 @@ Built for **Ashu Plays (`@AshuPlays-hp`)** · Clean Light-Mode UI powered by Goo
      ```
 2. **Download / Clone:**
    ```powershell
-   git clone https://github.com/<YOUR-USERNAME>/ashu-studio-ai.git
+   git clone https://github.com/FreevirdOnlineTester/ashu-studio-ai.git
    cd ashu-studio-ai
    ```
 3. **Double-click `Ashu_Studio_AI.bat`** *(or `start.bat`)*.
@@ -69,7 +69,7 @@ Built for **Ashu Plays (`@AshuPlays-hp`)** · Clean Light-Mode UI powered by Goo
 ## 🛠️ Manual Setup (CLI / Cross-Platform)
 
 ```bash
-git clone https://github.com/<YOUR-USERNAME>/ashu-studio-ai.git
+git clone https://github.com/FreevirdOnlineTester/ashu-studio-ai.git
 cd ashu-studio-ai
 
 # 1. Create virtual environment (recommended)
