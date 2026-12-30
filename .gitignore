@@ -31,6 +31,8 @@ storage/music/*
 !storage/music/.gitkeep
 storage/music_safe/*
 !storage/music_safe/.gitkeep
+storage/secrets/*
+!storage/secrets/.gitkeep
 
 # Downloaded AI model weights & fonts (fetched via scripts/setup_models.py)
 models/*.onnx

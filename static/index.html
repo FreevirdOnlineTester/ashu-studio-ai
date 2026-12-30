@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=29" />
+  <link rel="stylesheet" href="/static/styles.css?v=30" />
 </head>
 <body>
   <div class="soft-bg" aria-hidden="true"></div>
@@ -277,6 +277,43 @@
         <div id="stackKpis" class="creator-kpis"></div>
       </div>
 
+      <!-- 1.5 CONNECT YOUTUBE & INSTAGRAM -->
+      <div class="panel stack-card stack-wide">
+        <div class="step-head"><span class="step-num">SYNC</span><h2>Connect YouTube &amp; Instagram (1-Click Upload / Share)</h2></div>
+        <div class="social-grid">
+          <div class="soc-box">
+            <div class="soc-top">
+              <strong>▶ YouTube Data API v3</strong>
+              <span id="ytConnBadge" class="pill-off">Copy+Open Mode</span>
+            </div>
+            <p class="soc-desc">Save Google OAuth Desktop credentials as <code>storage/secrets/youtube_client_secret.json</code>, then connect to upload Shorts directly as <strong>Private Drafts</strong>.</p>
+            <div class="soc-actions">
+              <button type="button" id="btnConnectYt" class="btn-sec">Connect YouTube</button>
+              <button type="button" id="btnDisconnectYt" class="cancel-btn hidden">Disconnect</button>
+            </div>
+          </div>
+
+          <div class="soc-box">
+            <div class="soc-top">
+              <strong>◎ Instagram Graph API (Reels)</strong>
+              <span id="igConnBadge" class="pill-off">Copy+Open Mode</span>
+            </div>
+            <div class="soc-fields">
+              <input type="text" id="igUserId" class="url-input" placeholder="IG Business User ID" />
+              <input type="password" id="igToken" class="url-input" placeholder="Meta Access Token (saved locally only)" />
+              <input type="url" id="igPublicUrl" class="url-input" placeholder="Public HTTPS base URL (optional, e.g. tunnel)" />
+            </div>
+            <div class="soc-actions">
+              <button type="button" id="btnSaveIg" class="btn-sec">Save Instagram</button>
+              <button type="button" id="btnDisconnectIg" class="cancel-btn hidden">Disconnect</button>
+            </div>
+          </div>
+        </div>
+        <div class="lic-note" style="margin-top:12px;">
+          <strong>Day-1 Ready (No Keys Needed):</strong> Even without API keys, clicking <b>YT Studio</b> or <b>IG Reels</b> on any Ready Short automatically copies the tailored Title, Description, Tags / Hashtags &amp; Pinned Comment to your clipboard and opens the upload page in 1 click! All credentials stay strictly inside gitignored <code>storage/secrets/</code>.
+        </div>
+      </div>
+
       <!-- 2. SINGLE UNIFIED TECH, MODELS, AUTHORS & LICENSES TABLE (ZERO DUPLICATES) -->
       <div class="panel stack-card stack-wide">
         <div class="step-head"><span class="step-num">TECH</span><h2>All Models, Libraries &amp; Licenses (Single Table)</h2></div>
@@ -297,6 +334,7 @@
     </section>
   </div>
 
-  <script src="/static/app.js?v=29"></script>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js?v=30"></script>
 </body>
 </html>

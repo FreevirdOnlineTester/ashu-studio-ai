@@ -57,6 +57,9 @@ Built for **Ashu Plays (`@AshuPlays-hp`)** · Clean Light-Mode UI powered by Goo
   - **`📱 Safe Zone` overlay toggle** to preview YouTube Shorts UI buttons before uploading.
   - **4K-Enhanced Cover JPG** (`Real-ESRGAN AnimeVideo v3`, prioritizes `YOLOv11s` anime heads over flame walls).
   - **Exports `.srt` Captions + `_timeline.json`** alongside every Short for CapCut / Premiere / DaVinci.
+  - **1-Click YouTube Studio & Instagram Reels Share:**
+    - **Zero-Key Mode (Day 1 Ready):** `▶ YT Studio` copies Title + Description + Tags + Pinned Comment and opens YouTube Studio; `◎ IG Reels` generates a native Reels caption (auto-removes `#shorts`, adds `#reels` hashtags) and opens Instagram.
+    - **Official API Mode (Optional):** Connect **YouTube Data API v3** (`storage/secrets/youtube_client_secret.json`) to upload directly as a **Private Draft**, or configure **Meta Instagram Graph API** (`storage/secrets/social_config.json`, requires Business/Creator account + public HTTPS video URL). All credentials remain strictly local & gitignored in `storage/secrets/`.
   - **Never-Repeat Scene Memory** + **Live Feedback Loop (`🔥` / `😐`)** + **Cancel / Stop button** + **Completion Chime & Browser Notification**.
 - **3 Clean Tabs:** `🎬 Studio` · `✨ Styles & Guide` · `🧠 Project & Tech` (single non-duplicate live version & license dashboard).
 
@@ -132,6 +135,25 @@ For legal/licensing reasons, **third-party copyrighted Phonk MP3s are not includ
 
 ---
 
+## 🔗 Connect YouTube & Instagram (Upload & Share)
+
+- **Day 1 (Zero API Keys Required):**
+  - Click **`▶ YT Studio`** on any ready Short to copy Title + Description + Tags + Pinned Comment and open YouTube Studio.
+  - Click **`◎ IG Reels`** on any ready Short to copy a native Instagram Reels caption (auto-removes `#shorts`, adds `#reels` hashtags) and open Instagram.
+- **Official YouTube Data API v3 (Direct Private Draft Upload):**
+  1. Install optional Google libraries:
+     ```powershell
+     pip install google-api-python-client google-auth-oauthlib
+     ```
+  2. Download **OAuth 2.0 Desktop** credentials from Google Cloud Console (YouTube Data API v3 enabled) and save as:
+     `storage/secrets/youtube_client_secret.json`
+  3. Open **`🧠 Project & Tech`** → **`Connect YouTube`** to sign in once.
+- **Official Meta Instagram Graph API (Direct Reels Publish):**
+  - Requires an **Instagram Business/Creator account**, long-lived Meta Graph API token, and a **public HTTPS base URL** pointing at `/media/renders/<file>` (local `127.0.0.1` videos cannot be pulled by Meta servers directly).
+  - Configure inside **`🧠 Project & Tech`** → **`Save Instagram`**. All credentials stay local & gitignored in `storage/secrets/`.
+
+---
+
 ## ⚡ Hardware Notes
 
 - Runs **100% on CPU** (no NVIDIA GPU required; tested on Intel `i5-12400`, `32 GB RAM`).
@@ -165,7 +187,8 @@ ashu-studio-ai/
 │   ├── renderer.py             # Pure Phonk / AI Voice Hook renderer
 │   ├── presets.py              # 21 channel-tuned category presets
 │   ├── vfx.py                  # Color grades, beat motion & overlays
-│   └── voice_hooks.py          # edge-tts neural trailer voiceover generator
+│   ├── voice_hooks.py          # edge-tts neural trailer voiceover generator
+│   └── social_publisher.py     # YouTube Data API v3 & Instagram Graph API publisher
 ├── static/
 │   ├── index.html              # 3-tab Light-Mode Poppins web UI
 │   ├── styles.css
